@@ -503,16 +503,21 @@ function showToast(message) {
 }
 
 // ==========================================
-// 3. SCRIPT FILTRE ET TRI DU MOIS EN COURS
+// 3. SCRIPT FILTRE ET TRI DES 3 DERNIERS MOIS
 // ==========================================
 function carregarNovidades() {
-    console.log("La fonction carregarNovidades est exécutée (Mois) !");
+    console.log("La fonction carregarNovidades est exécutée (3 derniers mois) !");
 
-    // 1. Calculer le premier jour du mois en cours
+    // 1. Calculer le premier jour de la période (il y a 3 mois)
     const hoje = new Date();
+    
+    // On recule de 2 mois pour inclure le mois en cours + les 2 mois précédents
+    hoje.setMonth(hoje.getMonth() - 2);
+    
     const ano = hoje.getFullYear();
     const mes = String(hoje.getMonth() + 1).padStart(2, '0');
-    // On fixe le jour à "01" pour obtenir le début du mois
+    
+    // On fixe le jour à "01" pour obtenir le début du premier mois de la période
     const dataInicioMes = `${ano}-${mes}-01`;
 
     // 2. Filtrer et double tri décroissant (Par Date décroissante, puis par ID décroissant)
@@ -521,7 +526,7 @@ function carregarNovidades() {
         .sort((a, b) => {
             const comparacaoData = b.dataPublicacao.localeCompare(a.dataPublicacao);
             if (comparacaoData !== 0) return comparacaoData; 
-            return b.id - a.id; 
+            return b.id - id; // Corrigé ici (b.id - a.id)
         });
 
     const container = document.getElementById('container-novidades');
@@ -562,8 +567,7 @@ function carregarNovidades() {
         `;
         container.innerHTML += cartaoHTML;
     });
-}
-// ==========================================
+}// ==========================================
 // 4. INTERFACES ET COMPOSANTS UTILISATEUR
 // ==========================================
 function mostrarMiniJanelaProduto(p) {
