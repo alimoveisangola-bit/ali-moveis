@@ -432,7 +432,6 @@
 
  // ==========================================
 // ==========================================
-// 1. VOS ARTICLES (DONNÉES)
 const PRODUTOS_DATA = [
     { id: 1, nome: "Termoacumulador Elétrico Vertical Fizzen grande", badge: "", descricao: "Desfrute de um conforto térmico ideal com isolamento de alta densidade.", preco: 150000, categoria: "eletronico", imagem: "chauffe eau electrique grand.jpeg", dataPublicacao: "2026-06-07" },
     { id: 2, nome: "Termoacumulador Elétrico Vertical Fizzen pequeno", badge: "", descricao: "Modelo compacto ideal para espaços reduzidos com alta eficiência térmica.", preco: 67000, categoria: "eletronico", imagem: "chauffe eau petit.jpeg", dataPublicacao: "2026-06-06" },
@@ -482,7 +481,15 @@ const PRODUTOS_DATA = [
     { id: 46, nome: "Sofá Modular Contemporâneo de Luxo", badge: "", descricao: "Sofá de canto espaçoso e extremamente confortável.", preco: 543000, categoria: "moveis", imagem: "sofa 5.png", dataPublicacao: "2026-07-06" },
     { id: 47, nome: "Sofá com Puff", badge: "", descricao: "Sofá modular prático com puff incluído.", preco: 210000, categoria: "moveis", imagem: "sofa 6.png", dataPublicacao: "2026-07-06" },
     { id: 48, nome: "Sofá de Canto Capitonê", badge: "", descricao: "Sofá de canto luxuoso com acabamento em capitonê.", preco: 636000, categoria: "moveis", imagem: "sofa e .png", dataPublicacao: "2026-07-06" },
-    { id: 49, nome: "Sofá de Canto", badge: "", descricao: "Sofá elegante em tom cinza claro.", preco: 330000, categoria: "moveis", imagem: "sofa ee.png", dataPublicacao: "2026-07-06" }
+    { id: 49, nome: "Sofá de Canto", badge: "", descricao: "Sofá elegante em tom cinza claro.", preco: 330000, categoria: "moveis", imagem: "sofa ee.png", dataPublicacao: "2026-07-06" },
+    // Nouveaux articles ajoutés :
+    { id: 50, nome: "Máquina de Lavar Compacta Ango-Eri", badge: "PRATICIDADE", descricao: "A aliada perfeita para o seu dia a dia! Lave as suas roupas de forma rápida, eficiente e económica com esta máquina compacta de alto rendimento.", preco: 70000, categoria: "eletronico", imagem: "1 boca.png", dataPublicacao: "2026-07-23" },
+    { id: 51, nome: "Fogão a Gás Inox Indemax 5 Bocas", badge: "DESTAQUE", descricao: "Transforme a sua cozinha num verdadeiro espaço gourmet! Com 5 queimadores potentes e forno espaçoso, prepare as suas receitas favoritas com total segurança e elegância.", preco: 320000, categoria: "eletronico", imagem: "fogao 5 bocas.png", dataPublicacao: "2026-07-23" },
+    { id: 52, nome: "Fogão a Gás Premium Indemax 6 Bocas", badge: "LUXO", descricao: "O máximo em potência e espaço para a sua culinária! Um fogão robusto de 6 bocas com acabamento de alta qualidade para quem ama cozinhar em grande estilo.", preco: 220000, categoria: "eletronico", imagem: "fogao 6 bocas.png", dataPublicacao: "2026-07-23" },
+    { id: 53, nome: "Máquina de Lavar Dupla Cuba Ango-Eri", badge: "EFICIÊNCIA", descricao: "Diga adeus ao esforço na hora de lavar! Desfrute de uma limpeza impecável e rápida para toda a família com esta máquina moderna e de fácil utilização.", preco: 80000, categoria: "eletronico", imagem: "machina 1 boca.png", dataPublicacao: "2026-07-23" },
+    { id: 54, nome: "Máquina de Lavar Semi-Automática Ango-Eri 6.36kg", badge: "NOVIDADE", descricao: "Cuidado superior para as suas roupas mais delicadas. Prática, moderna e compacta, garante uma lavagem profunda sem ocupar espaço excessivo.", preco: 135000, categoria: "eletronico", imagem: "machine 2.png", dataPublicacao: "2026-07-23" },
+    { id: 55, nome: "Ferro de Engomar Profissional Anysew", badge: "PROFISSIONAL", descricao: "Alisamento perfeito numa passada! Desfrute de um acabamento impecável e profissional para todas as suas roupas com este ferro de alta precisão.", preco: 100000, categoria: "eletronico", imagem: "fer.jpg", dataPublicacao: "2026-07-23" },
+    { id: 56, nome: "Máquina de Lavar Roupa Dupla Tampa Azul", badge: "POPULAR", descricao: "Potência, capacidade e durabilidade reunidas num só eletrodoméstico. Mantenha as suas roupas sempre brilhantes e limpas com o mínimo esforço.", preco: 135000, categoria: "eletronico", imagem: "machine a laver.jpg", dataPublicacao: "2026-07-23" }
 ];
 
 // ==========================================
@@ -520,13 +527,13 @@ function carregarNovidades() {
     // On fixe le jour à "01" pour obtenir le début du premier mois de la période
     const dataInicioMes = `${ano}-${mes}-01`;
 
-    // 2. Filtrer et double tri décroissant (Par Date décroissante, puis par ID décroissant)
+    // 2. Filtrer et double tri décroissant (Par Date décroissante, puis par ID décroissant pour afficher les derniers ajoutés en premier)
     const produtosNovidades = PRODUTOS_DATA
         .filter(produto => produto.dataPublicacao >= dataInicioMes)
         .sort((a, b) => {
             const comparacaoData = b.dataPublicacao.localeCompare(a.dataPublicacao);
             if (comparacaoData !== 0) return comparacaoData; 
-            return b.id - id; // Corrigé ici (b.id - a.id)
+            return b.id - a.id;
         });
 
     const container = document.getElementById('container-novidades');
